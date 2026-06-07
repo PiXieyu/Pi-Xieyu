@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>庞熙月 · 个人介绍</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullpage.js@4.0.41/dist/fullpage.min.css">
+  <style>
+    :root {
+      --oppo-green: #1EA366;
+      --bg-dark: #0a0a0a;
+      --bg-gradient: linear-gradient(160deg, #0a0a0a 0%, #111318 45%, #0d1210 100%);
+      --glass: rgba(255, 255, 255, 0.04);
+      --overlay: rgba(0, 0, 0, 0.52);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "OPPO Sans", "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--bg-dark);
+      color: var(--oppo-green);
+      overflow: hidden;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========== 全局：毛玻璃纹理层 ========== */
+    .section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-gradient);
+    }
+
+    .section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(30, 163, 102, 0.06) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 70%, rgba(30, 163, 102, 0.04) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      opacity: 0.6;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .section-inner {
+      position: relative;
+      z-index: 3;
+    }
+
+    .parallax-layer {
+      will-change: transform;
+    }
+
+    /* ========== 右侧鱼形滚动进度条 ========== */
+    #scroll-progress {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 60vh;
+      max-height: 520px;
+      background: rgba(30, 163, 102, 0.15);
+      border-radius: 4px;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    #progress-fish {
+      position: absolute;
+      left: 50%;
+      top: 0%;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
+      transition: top 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #progress-fish svg {
+      width: 100%;
+      height: 100%;
+      fill: var(--oppo-green);
+      filter: drop-shadow(0 0 6px rgba(30, 163, 102, 0.5));
+    }
+
+    /* ========== 第1屏：姓名 ========== */
+    #section-name { background: var(--bg-dark); }
+
+    .name-layout {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(3rem, 5.5vw, 5rem);
+      padding: 0 clamp(6vw, 8vw, 10vw);
+      box-sizing: border-box;
+    }
+
+    .name-photo-col {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .name-photo {
+      height: 78vh;
+      width: auto;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(30, 163, 102, 0.22);
+      display: block;
+    }
+
+    .name-text-col {
+      flex: 0 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-width: 0;
+    }
+
+    .name-text-group {
+      width: min(34vw, 420px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      text-align: right;
+      gap: 1.2rem;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .name-cn {
+      font-size: 3.5rem;
+      font-weight: 400;
+      color: var(--oppo-green);
+      letter-spacing: 0.1em;
+      line-height: 1.2;
+    }
+
+    .name-en {
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--oppo-green);
+      letter-spacing: 0.04em;
+      opacity: 0.9;
+    }
+
+    .name-nickname {
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      color: var(--oppo-green);
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      opacity: 0.85;
+    }
+
+    /* ========== 第2屏：岗位 ========== */
+    #section-job {
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg-dark);
+    }
+
+    #section-job::before,
+    #section-job::after {
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .job-stage {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .job-title {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--oppo-green);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      opacity: 0;
+      z-index: 20;
+      margin: 0;
+      pointer-events: none;
+    }
+
+    .job-img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border-radius: 50%;
+      object-fit: cover;
+      opacity: 0;
+      z-index: 10;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(30, 163, 102, 0.15);
+      transform-origin: center center;
+      margin: 0;
+    }
+
+    /* ========== 第3屏：生日 ========== */
+    #section-birthday { background: var(--bg-dark); }
+
+    .birthday-wrap {
+      text-align: center;
+      position: relative;
+      z-index: 3;
+    }
+
+    .birthday-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1rem, 4vw, 2.5rem);
+    }
+
+    .date-num {
+      font-size: clamp(3.5rem, 10vw, 6.5rem);
+      font-weight: 600;
+      color: var(--oppo-green);
+      font-variant-numeric: tabular-nums;
+      min-width: 2.8ch;
+      letter-spacing: 0.02em;
+    }
+
+    .date-sep {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 300;
+      color: var(--oppo-green);
+      opacity: 0.5;
+      align-self: center;
+    }
+
+    #confetti-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* ========== 第4屏：家乡 ========== */
+    #section-hometown { background: var(--bg-dark); }
+
+    .hometown-wrap {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      padding: 0 4vw;
+      gap: 2vw;
+    }
+
+    .hometown-left {
+      flex: 0 0 35%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      text-align: right;
+      gap: 1.2rem;
+      padding-right: 2vw;
+    }
+
+    .hometown-cn {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      color: var(--oppo-green);
+      letter-spacing: 0.25em;
+    }
+
+    .hometown-en {
+      font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+      color: var(--oppo-green);
+      opacity: 0.65;
+      letter-spacing: 0.12em;
+      font-weight: 300;
+    }
+
+    .hometown-right {
+      flex: 0 0 55%;
+      height: 70vh;
+      max-height: 520px;
+      overflow: hidden;
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(30, 163, 102, 0.12);
+      mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+    }
+
+    .carousel-track {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .carousel-track.scrolling {
+      animation: scrollUp 14s linear infinite;
+    }
+
+    @keyframes scrollUp {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+
+    .carousel-track img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+
+    /* ========== 第5屏：兴趣爱好 ========== */
+    #section-hobbies {
+      background: var(--bg-dark);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hobbies-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .hobbies-layout {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 24px);
+      max-width: 62vw;
+    }
+
+    .hobby-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(30, 163, 102, 0.12);
+      opacity: 0;
+      flex-shrink: 0;
+      background: #111;
+    }
+
+    .hobby-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hobby-tennis {
+      width: clamp(120px, 14vw, 180px);
+      aspect-ratio: 9 / 16;
+    }
+
+    .hobby-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(12px, 2vw, 20px);
+      width: clamp(220px, 28vw, 380px);
+      flex-shrink: 0;
+    }
+
+    .hobby-calligraphy,
+    .hobby-singing {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
+
+    .fish-emoji {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: clamp(40px, 6vw, 52px);
+      height: clamp(40px, 6vw, 52px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 200;
+      filter: drop-shadow(0 4px 12px rgba(30, 163, 102, 0.45));
+    }
+
+    .fish-emoji svg {
+      width: 100%;
+      height: 100%;
+      fill: var(--oppo-green);
+    }
+
+    .fish-bubble {
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      z-index: 201;
+      pointer-events: none;
+      background: #ffffff;
+      border: 2px solid var(--oppo-green);
+      color: var(--oppo-green);
+      font-family: "OPPO Sans", "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      line-height: 1.45;
+      padding: 12px 20px;
+      border-radius: 999px;
+      max-width: min(260px, 72vw);
+      text-align: center;
+      transform-origin: bottom center;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .fish-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border-right: 2px solid var(--oppo-green);
+      border-bottom: 2px solid var(--oppo-green);
+      border-bottom-right-radius: 4px;
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    /* ========== 第6屏：经历/态度 ========== */
+    #section-experience {
+      background: var(--bg-dark);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #section-experience .section-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .exp-layout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 1200px;
+      padding: 0 5vw;
+      gap: 0;
+      pointer-events: none;
+    }
+
+    .exp-side {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .exp-side.exp-left { align-items: flex-end; padding-right: clamp(16px, 3vw, 40px); }
+    .exp-side.exp-right { align-items: flex-start; padding-left: clamp(16px, 3vw, 40px); }
+
+    .exp-side.exp-left .exp-line-h { transform-origin: right center; }
+    .exp-side.exp-right .exp-line-h { transform-origin: left center; }
+
+    .exp-line-h {
+      width: min(30vw, 280px);
+      height: 1px;
+      background: var(--oppo-green);
+      opacity: 0;
+      flex-shrink: 0;
+      transform-origin: center center;
+    }
+
+    .exp-school,
+    .exp-subtitle {
+      font-size: 1.2rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .exp-school {
+      color: #ffffff;
+      opacity: 0;
+    }
+
+    .exp-subtitle {
+      color: var(--oppo-green);
+      margin-top: 1rem;
+      opacity: 0;
+    }
+
+    .exp-year {
+      font-size: 0.9rem;
+      color: #ffffff;
+      opacity: 0;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+
+    .exp-center {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 clamp(12px, 2vw, 28px);
+    }
+
+    .exp-title {
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--oppo-green);
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+      text-align: center;
+      opacity: 0;
+    }
+
+    .exp-layout * {
+      pointer-events: none;
+    }
+
+    /* ========== 第7屏：结尾 ========== */
+    #section-ending {
+      background: #000;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .ending-stage {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .orbit-container {
+      position: relative;
+      width: min(520px, 80vw);
+      height: min(520px, 80vw);
+    }
+
+    .qr-placeholder {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 200px;
+      height: 200px;
+      object-fit: contain;
+      border-radius: 8px;
+      z-index: 10;
+      border: 1px solid rgba(30, 163, 102, 0.2);
+      background: #ffffff;
+    }
+
+    .scan-me {
+      position: absolute;
+      top: calc(50% + 118px);
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.8rem;
+      letter-spacing: 0.35em;
+      color: #ffffff;
+      opacity: 0.65;
+      z-index: 10;
+    }
+
+    .orbit-avatar {
+      position: absolute;
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      object-fit: cover;
+      top: 50%;
+      left: 50%;
+      margin: -64px 0 0 -64px;
+      border: 2px solid rgba(30, 163, 102, 0.35);
+      box-shadow: 0 0 20px rgba(30, 163, 102, 0.15);
+    }
+
+    /* ========== 响应式 ========== */
+    @media (max-width: 768px) {
+      #scroll-progress { right: 10px; height: 50vh; }
+
+      .name-layout {
+        flex-direction: column;
+        justify-content: center;
+        gap: 2rem;
+      }
+
+      .name-photo-col,
+      .name-text-col {
+        width: 100%;
+      }
+
+      .name-layout {
+        padding: 0 6vw;
+        gap: 2rem;
+      }
+
+      .name-photo {
+        height: min(56vh, 480px);
+      }
+
+      .name-text-group {
+        width: 85vw;
+        max-width: 360px;
+        align-items: flex-end;
+        text-align: right;
+      }
+
+      .name-cn {
+        font-size: clamp(2rem, 7vw, 3.5rem);
+      }
+
+      .name-en {
+        font-size: clamp(1.6rem, 6vw, 3rem);
+      }
+
+      .job-title { font-size: clamp(1.8rem, 7vw, 2.5rem); }
+
+      .hometown-wrap {
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 5vw;
+      }
+
+      .hometown-left {
+        flex: none;
+        width: 100%;
+        align-items: center;
+        text-align: center;
+        padding-right: 0;
+      }
+
+      .hometown-right {
+        flex: none;
+        width: 92vw;
+        height: 38vh;
+      }
+
+      .hobbies-layout {
+        flex-direction: column;
+        align-items: center;
+        max-width: 88vw;
+      }
+
+      .hobby-tennis {
+        width: 140px;
+      }
+
+      .hobby-calligraphy,
+      .hobby-singing {
+        width: 260px;
+      }
+
+      .exp-layout {
+        flex-direction: column;
+        gap: 2.5rem;
+      }
+
+      .exp-side.exp-left,
+      .exp-side.exp-right {
+        align-items: center;
+        padding: 0;
+      }
+
+      .exp-line-h { width: 60vw; }
+
+      .exp-title {
+        font-size: clamp(1.6rem, 6vw, 2.2rem);
+        white-space: normal;
+        line-height: 1.4;
+      }
+
+      .orbit-container {
+        width: min(340px, 90vw);
+        height: min(340px, 90vw);
+      }
+
+      .orbit-avatar {
+        width: 100px;
+        height: 100px;
+        margin: -50px 0 0 -50px;
+      }
+
+      .qr-placeholder {
+        width: 160px;
+        height: 160px;
+      }
+
+      .scan-me { top: calc(50% + 98px); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 右侧鱼形滚动进度条 -->
+<div id="scroll-progress" aria-hidden="true">
+  <div id="progress-fish">
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 16c0-6 5-11 12-11 3 0 6 1 8 3l6-3v8l-5-2c-1 4-5 7-9 7-3 0-5-1-7-2l-2 3-3-2z"/>
+      <circle cx="19" cy="13" r="1.5" fill="#0a0a0a"/>
+    </svg>
+  </div>
+</div>
+
+<div id="fullpage">
+
+  <!-- ===== 第1屏：姓名 ===== -->
+  <div class="section" id="section-name" data-anchor="name">
+    <div class="name-layout section-inner">
+      <div class="name-photo-col">
+        <img class="name-photo parallax-layer" data-parallax="0.15" src="images/1/my-photo.jpg" alt="庞熙月">
+      </div>
+      <div class="name-text-col">
+        <div class="name-text-group" id="name-text">
+          <div class="name-cn">庞熙月</div>
+          <div class="name-en">Grace Pang</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 第2屏：岗位 ===== -->
+  <div class="section" id="section-job" data-anchor="job">
+    <div class="job-stage section-inner" id="job-stage">
+      <h2 class="job-title" id="job-title">体验店GTM</h2>
+      <img class="job-img" data-slot="0" src="images/2/scene-1.jpg" alt="场景1">
+      <img class="job-img" data-slot="1" src="images/2/scene-2.jpg" alt="场景2">
+      <img class="job-img" data-slot="2" src="images/2/scene-3.jpg" alt="场景3">
+      <img class="job-img" data-slot="3" src="images/2/scene-4.jpg" alt="场景4">
+      <img class="job-img" data-slot="4" src="images/2/scene-5.jpg" alt="场景5">
+      <img class="job-img" data-slot="5" src="images/2/scene-6.jpg" alt="场景6">
+    </div>
+  </div>
+
+  <!-- ===== 第3屏：生日 ===== -->
+  <div class="section" id="section-birthday" data-anchor="birthday">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="birthday-wrap section-inner">
+      <div class="birthday-row">
+        <span class="date-num" id="year-num">????</span>
+        <span class="date-sep">/</span>
+        <span class="date-num" id="month-num">??</span>
+        <span class="date-sep">/</span>
+        <span class="date-num" id="day-num">??</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 第4屏：家乡 ===== -->
+  <div class="section" id="section-hometown" data-anchor="hometown">
+    <div class="hometown-wrap section-inner">
+      <div class="hometown-left">
+        <div class="hometown-cn">贵州遵义</div>
+        <div class="hometown-en">Guizhou Zunyi</div>
+      </div>
+      <div class="hometown-right">
+        <div class="carousel-track" id="carousel-track">
+          <img src="images/4/zunyi-1.jpg" alt="遵义风景1">
+          <img src="images/4/zunyi-2.jpg" alt="遵义风景2">
+          <img src="images/4/zunyi-3.jpg" alt="遵义风景3">
+          <img src="images/4/zunyi-1.jpg" alt="遵义风景1">
+          <img src="images/4/zunyi-2.jpg" alt="遵义风景2">
+          <img src="images/4/zunyi-3.jpg" alt="遵义风景3">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 第5屏：兴趣爱好 ===== -->
+  <div class="section" id="section-hobbies" data-anchor="hobbies">
+    <div class="hobbies-stage section-inner" id="hobbies-stage">
+      <div class="hobbies-layout" id="hobbies-layout">
+        <div class="hobby-card hobby-tennis" id="hobby-tennis">
+          <img src="images/5/tennis.jpg" alt="网球">
+        </div>
+        <div class="hobby-right-col">
+          <div class="hobby-card hobby-calligraphy" id="hobby-calligraphy">
+            <img src="images/5/calligraphy.jpg" alt="书法">
+          </div>
+          <div class="hobby-card hobby-singing" id="hobby-singing">
+            <img src="images/5/sing.jpg" alt="唱歌">
+          </div>
+        </div>
+      </div>
+      <div class="fish-emoji" id="fish">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4 16c0-6 5-11 12-11 3 0 6 1 8 3l6-3v8l-5-2c-1 4-5 7-9 7-3 0-5-1-7-2l-2 3-3-2z"/>
+          <circle cx="19" cy="13" r="1.5" fill="#0a0a0a"/>
+        </svg>
+      </div>
+      <div class="fish-bubble" id="fish-bubble">糟糕，让她装到了</div>
+    </div>
+  </div>
+
+  <!-- ===== 第6屏：经历/态度 ===== -->
+  <div class="section" id="section-experience" data-anchor="experience">
+    <div class="exp-layout section-inner">
+      <div class="exp-side exp-left">
+        <div class="exp-school">南开大学</div>
+        <div class="exp-line-h"></div>
+        <div class="exp-year">2020-2024</div>
+      </div>
+      <div class="exp-center">
+        <h2 class="exp-title" id="exp-title">去创造，趁现在</h2>
+        <div class="exp-subtitle" id="exp-subtitle">2026--</div>
+      </div>
+      <div class="exp-side exp-right">
+        <div class="exp-school">南洋理工大学</div>
+        <div class="exp-line-h"></div>
+        <div class="exp-year">2024-2026</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 第7屏：结尾 ===== -->
+  <div class="section" id="section-ending" data-anchor="ending">
+    <div class="ending-stage section-inner">
+      <div class="orbit-container" id="orbit-container">
+        <img class="qr-placeholder" src="images/7/qr-code.png" alt="微信二维码">
+        <img class="orbit-avatar" src="images/7/fun-1.jpg" alt="趣味1">
+        <img class="orbit-avatar" src="images/7/fun-2.jpg" alt="趣味2">
+        <img class="orbit-avatar" src="images/7/fun-3.jpg" alt="趣味3">
+        <img class="orbit-avatar" src="images/7/fun-4.jpg" alt="趣味4">
+        <img class="orbit-avatar" src="images/7/fun-5.jpg" alt="趣味5">
+        <img class="orbit-avatar" src="images/7/fun-6.jpg" alt="趣味6">
+      </div>
+      <div class="scan-me">scan me</div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/fullpage.js@4.0.41/dist/fullpage.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const TOTAL_SECTIONS = 7;
+  let jobTimeline = null;
+  let hobbiesTimeline = null;
+  let expTimeline = null;
+  let birthdayInterval = null;
+  let birthdayTimeout = null;
+  let orbitRAF = null;
+  let confettiRAF = null;
+  let fpInstance = null;
+
+  /* ========== 滚动进度条（鱼形 thumb） ========== */
+  function updateProgress(index) {
+    const fish = document.getElementById('progress-fish');
+    const pct = (index / (TOTAL_SECTIONS - 1)) * 100;
+    fish.style.top = pct + '%';
+  }
+
+  /* ========== 视差效果 ========== */
+  function applyParallax(sectionIndex, direction) {
+    const sections = document.querySelectorAll('.section');
+    const section = sections[sectionIndex];
+    if (!section) return;
+    const layers = section.querySelectorAll('[data-parallax]');
+    layers.forEach(layer => {
+      const factor = parseFloat(layer.dataset.parallax) || 0.15;
+      const offset = direction === 'down' ? factor * 80 : -factor * 80;
+      gsap.fromTo(layer,
+        { y: offset },
+        { y: 0, duration: 1.2, ease: 'power2.out' }
+      );
+    });
+  }
+
+  /* ========== 第1屏：姓名 ========== */
+  function playNameAnim() {
+    gsap.fromTo('#name-text',
+      { opacity: 0, y: 30 },
+      { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }
+    );
+  }
+
+  function resetNameAnim() {
+    gsap.set('#name-text', { opacity: 0, y: 30 });
+  }
+
+  /* ========== 第2屏：岗位环绕动画（left/top 像素定位） ========== */
+  /* 以屏幕正上为0°顺时针：右上30° 正右90° 右下150° 左下210° 正左270° 左上330° */
+  const JOB_ORBIT_ANGLES = [30, 90, 150, 210, 270, 330];
+
+  function getJobStageCenter(stage) {
+    return {
+      cx: stage.offsetWidth / 2,
+      cy: stage.offsetHeight / 2
+    };
+  }
+
+  function getJobOrbitPosition(cx, cy, angleDeg, radius, imgW, imgH) {
+    const rad = angleDeg * Math.PI / 180;
+    const ox = radius * Math.sin(rad);
+    const oy = -radius * Math.cos(rad);
+    return {
+      left: cx + ox - imgW / 2,
+      top: cy + oy - imgH / 2
+    };
+  }
+
+  function rebuildFullpageIfNeeded() {
+    if (typeof fullpage_api !== 'undefined' && typeof fullpage_api.reBuild === 'function') {
+      fullpage_api.reBuild();
+    } else if (fpInstance && typeof fpInstance.reBuild === 'function') {
+      fpInstance.reBuild();
+    }
+  }
+
+  function playJobAnim() {
+    console.log('第二屏动画启动');
+    if (jobTimeline) jobTimeline.kill();
+
+    const stage = document.getElementById('job-stage');
+    const imgs = stage.querySelectorAll('.job-img');
+    const { cx, cy } = getJobStageCenter(stage);
+    const isMobile = window.innerWidth < 768;
+    const radius = isMobile ? 200 : 280;
+    const imgSize = isMobile ? 100 : 138;
+
+    const imgStates = [];
+
+    imgs.forEach((img, i) => {
+      const startLeft = cx - imgSize / 2;
+      const startTop = cy - imgSize / 2;
+      const end = getJobOrbitPosition(cx, cy, JOB_ORBIT_ANGLES[i], radius, imgSize, imgSize);
+
+      img.style.width = imgSize + 'px';
+      img.style.height = imgSize + 'px';
+
+      imgStates.push({ img, startLeft, startTop, endLeft: end.left, endTop: end.top });
+
+      gsap.set(img, {
+        x: 0,
+        y: 0,
+        left: startLeft,
+        top: startTop,
+        opacity: 0
+      });
+    });
+
+    gsap.set('#job-title', { opacity: 0 });
+
+    jobTimeline = gsap.timeline();
+
+    /* 标题淡入，停留 0.2 秒 */
+    jobTimeline.to('#job-title', { opacity: 1, duration: 0.25, ease: 'power2.out' });
+    jobTimeline.to({}, { duration: 0.2 });
+
+    /* 六图同时从中心淡入并移动到环绕位置 */
+    imgStates.forEach((state) => {
+      jobTimeline.to(state.img, {
+        left: state.endLeft,
+        top: state.endTop,
+        opacity: 1,
+        duration: 0.6,
+        ease: 'power2.out'
+      }, 0.45);
+    });
+  }
+
+  function resetJobAnim() {
+    if (jobTimeline) jobTimeline.kill();
+
+    const stage = document.getElementById('job-stage');
+    const imgs = stage.querySelectorAll('.job-img');
+    const { cx, cy } = getJobStageCenter(stage);
+    const isMobile = window.innerWidth < 768;
+    const imgSize = isMobile ? 100 : 138;
+
+    imgs.forEach((img) => {
+      img.style.width = imgSize + 'px';
+      img.style.height = imgSize + 'px';
+      gsap.set(img, {
+        x: 0,
+        y: 0,
+        left: cx - imgSize / 2,
+        top: cy - imgSize / 2,
+        opacity: 0
+      });
+    });
+
+    gsap.set('#job-title', { opacity: 0 });
+  }
+
+  /* ========== 第3屏：生日老虎机（1.5秒） ========== */
+  function playBirthdayAnim() {
+    const yearEl = document.getElementById('year-num');
+    const monthEl = document.getElementById('month-num');
+    const dayEl = document.getElementById('day-num');
+
+    yearEl.textContent = '????';
+    monthEl.textContent = '??';
+    dayEl.textContent = '??';
+
+    if (birthdayInterval) clearInterval(birthdayInterval);
+    if (birthdayTimeout) clearTimeout(birthdayTimeout);
+
+    birthdayInterval = setInterval(() => {
+      yearEl.textContent = String(Math.floor(Math.random() * 30) + 1980);
+      monthEl.textContent = String(Math.floor(Math.random() * 12) + 1).padStart(2, '0');
+      dayEl.textContent = String(Math.floor(Math.random() * 28) + 1).padStart(2, '0');
+    }, 50);
+
+    birthdayTimeout = setTimeout(() => {
+      clearInterval(birthdayInterval);
+      yearEl.textContent = '2002';
+      monthEl.textContent = '06';
+      dayEl.textContent = '30';
+      gsap.fromTo([yearEl, monthEl, dayEl],
+        { scale: 1.25 },
+        { scale: 1, duration: 0.35, ease: 'elastic.out(1, 0.5)' }
+      );
+      launchConfetti();
+    }, 1500);
+  }
+
+  function resetBirthdayAnim() {
+    if (birthdayInterval) clearInterval(birthdayInterval);
+    if (birthdayTimeout) clearTimeout(birthdayTimeout);
+    stopConfetti();
+  }
+
+  /* ---- 彩带粒子 ---- */
+  const confettiParticles = [];
+  let confettiActive = false;
+
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    confettiParticles.length = 0;
+    confettiActive = true;
+
+    const colors = ['#1EA366', '#ffffff', '#ff6b6b', '#ffd93d', '#6bcfff', '#c084fc'];
+
+    for (let i = 0; i < 120; i++) {
+      const side = Math.floor(Math.random() * 4);
+      let x, y, vx, vy;
+      if (side === 0) { x = Math.random() * canvas.width; y = -10; vx = (Math.random()-0.5)*4; vy = Math.random()*3+2; }
+      else if (side === 1) { x = canvas.width+10; y = Math.random()*canvas.height; vx = -(Math.random()*3+2); vy = (Math.random()-0.5)*4; }
+      else if (side === 2) { x = Math.random()*canvas.width; y = canvas.height+10; vx = (Math.random()-0.5)*4; vy = -(Math.random()*3+2); }
+      else { x = -10; y = Math.random()*canvas.height; vx = Math.random()*3+2; vy = (Math.random()-0.5)*4; }
+
+      confettiParticles.push({
+        x, y, vx, vy,
+        w: Math.random() * 8 + 4,
+        h: Math.random() * 4 + 2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        rotV: (Math.random() - 0.5) * 10,
+        life: 1
+      });
+    }
+
+    function draw() {
+      if (!confettiActive) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let alive = false;
+      confettiParticles.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.05;
+        p.rot += p.rotV; p.life -= 0.008;
+        if (p.life <= 0) return;
+        alive = true;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * Math.PI / 180);
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        ctx.restore();
+      });
+      if (alive) confettiRAF = requestAnimationFrame(draw);
+      else confettiActive = false;
+    }
+    draw();
+  }
+
+  function stopConfetti() {
+    confettiActive = false;
+    if (confettiRAF) cancelAnimationFrame(confettiRAF);
+    const canvas = document.getElementById('confetti-canvas');
+    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  /* ========== 第4屏：家乡轮播 ========== */
+  function playHometownAnim() {
+    document.getElementById('carousel-track').classList.add('scrolling');
+  }
+
+  function resetHometownAnim() {
+    document.getElementById('carousel-track').classList.remove('scrolling');
+  }
+
+  /* ========== 第5屏：兴趣爱好 ========== */
+  function playHobbiesAnim() {
+    if (hobbiesTimeline) hobbiesTimeline.kill();
+
+    const tennis = document.getElementById('hobby-tennis');
+    const calligraphy = document.getElementById('hobby-calligraphy');
+    const singing = document.getElementById('hobby-singing');
+    const fish = document.getElementById('fish');
+    const bubble = document.getElementById('fish-bubble');
+    const layout = document.getElementById('hobbies-layout');
+    const stage = document.getElementById('hobbies-stage');
+
+    const layoutRect = layout.getBoundingClientRect();
+    const stageRect = stage.getBoundingClientRect();
+    const centerX = layoutRect.left + layoutRect.width / 2 - stageRect.left;
+    const centerY = layoutRect.top + layoutRect.height / 2 - stageRect.top;
+
+    const offX = window.innerWidth + 200;
+    const offY = window.innerHeight + 200;
+    const stageW = stage.offsetWidth;
+    const stageH = stage.offsetHeight;
+    const isMobile = window.innerWidth < 768;
+    const restX = stageW * (isMobile ? 0.7 : 0.76);
+    const restY = stageH * 0.5 - 16;
+    const arcPeakX = (centerX + restX) * 0.55;
+    const arcPeakY = restY - 100;
+    const bubbleX = restX - (isMobile ? 100 : 130);
+    const bubbleY = restY - (isMobile ? 62 : 78);
+
+    gsap.set([tennis, calligraphy, singing], { opacity: 1, x: 0, y: 0 });
+    gsap.set(tennis, { x: -offX, y: 0 });
+    gsap.set(calligraphy, { x: 0, y: -offY });
+    gsap.set(singing, { x: 0, y: offY });
+    gsap.set(fish, { opacity: 0, x: centerX, y: centerY, scale: 1, zIndex: 200 });
+    gsap.set(bubble, { opacity: 0, scale: 0.4, x: bubbleX, y: bubbleY, zIndex: 201 });
+
+    hobbiesTimeline = gsap.timeline();
+
+    /* 0–1.2s：三图同时飞入，带回弹 */
+    hobbiesTimeline.to(tennis, { x: 0, duration: 1.2, ease: 'back.out(1.4)' }, 0);
+    hobbiesTimeline.to(calligraphy, { x: 0, y: 0, duration: 1.2, ease: 'back.out(1.4)' }, 0);
+    hobbiesTimeline.to(singing, { x: 0, y: 0, duration: 1.2, ease: 'back.out(1.4)' }, 0);
+
+    /* 鱼从拼图中心跃起，最终停在屏幕右侧垂直居中 */
+    hobbiesTimeline.set(fish, { opacity: 1, x: centerX, y: centerY }, 1.4);
+    hobbiesTimeline.to(fish, {
+      x: arcPeakX,
+      y: arcPeakY,
+      duration: 0.45,
+      ease: 'power2.out'
+    }, 1.4);
+    hobbiesTimeline.to(fish, {
+      x: restX,
+      y: restY,
+      duration: 0.5,
+      ease: 'power2.inOut'
+    }, 1.85);
+
+    /* 气泡在鱼停稳后放大淡入 */
+    hobbiesTimeline.set(bubble, { x: bubbleX, y: bubbleY }, 2.35);
+    hobbiesTimeline.to(bubble, {
+      opacity: 1,
+      scale: 1,
+      duration: 0.45,
+      ease: 'back.out(1.6)'
+    }, 2.35);
+  }
+
+  function resetHobbiesAnim() {
+    if (hobbiesTimeline) hobbiesTimeline.kill();
+    gsap.set('.hobby-card', { x: 0, y: 0, opacity: 0 });
+    gsap.set('#fish', { opacity: 0, scale: 1 });
+    gsap.set('#fish-bubble', { opacity: 0, scale: 0.4 });
+  }
+
+  /* ========== 第6屏：经历/态度（仅 opacity 动画，避免 transform 干扰 fullPage 滚轮） ========== */
+  let section6ScrollArmed = false;
+  let section6ArmTimer = null;
+
+  function playExperienceAnim() {
+    if (expTimeline) expTimeline.kill();
+
+    const targets = '#exp-title, #exp-subtitle, .exp-line-h, .exp-school, .exp-year';
+    gsap.set(targets, { opacity: 0 });
+
+    expTimeline = gsap.timeline({
+      defaults: { ease: 'power2.out' },
+      onComplete: function () {
+        armSection6ScrollAssist();
+      }
+    });
+
+    expTimeline.to('#exp-title', { opacity: 1, duration: 0.8 }, 0);
+    expTimeline.to('#exp-subtitle', { opacity: 1, duration: 0.8 }, 0);
+    expTimeline.to('.exp-line-h', { opacity: 0.7, duration: 0.8, stagger: 0.1 }, 0);
+    expTimeline.to('.exp-school', { opacity: 1, duration: 0.7, stagger: 0.08 }, 0);
+    expTimeline.to('.exp-year', { opacity: 0.7, duration: 0.7, stagger: 0.08 }, 0.05);
+
+    enableFullpageScrolling();
+  }
+
+  function resetExperienceAnim() {
+    if (expTimeline) expTimeline.kill();
+    disarmSection6ScrollAssist();
+    gsap.set('#exp-title, #exp-subtitle, .exp-line-h, .exp-school, .exp-year', { opacity: 0 });
+  }
+
+  function enableFullpageScrolling() {
+    const api = typeof fullpage_api !== 'undefined' ? fullpage_api : fpInstance;
+    if (!api) return;
+    if (typeof api.setAllowScrolling === 'function') api.setAllowScrolling(true);
+    if (typeof api.setMouseWheelScrolling === 'function') api.setMouseWheelScrolling(true);
+    if (typeof api.setKeyboardScrolling === 'function') api.setKeyboardScrolling(true);
+  }
+
+  function armSection6ScrollAssist() {
+    section6ScrollArmed = false;
+    if (section6ArmTimer) clearTimeout(section6ArmTimer);
+    section6ArmTimer = setTimeout(function () {
+      const sec6 = document.getElementById('section-experience');
+      if (sec6 && sec6.classList.contains('active')) {
+        section6ScrollArmed = true;
+      }
+    }, 1200);
+  }
+
+  function disarmSection6ScrollAssist() {
+    section6ScrollArmed = false;
+    if (section6ArmTimer) clearTimeout(section6ArmTimer);
+  }
+
+  function initSection6ScrollFix() {
+    let wheelLocked = false;
+
+    window.addEventListener('wheel', function (e) {
+      if (!section6ScrollArmed) return;
+
+      const sec6 = document.getElementById('section-experience');
+      if (!sec6 || !sec6.classList.contains('active')) return;
+      if (wheelLocked) return;
+
+      const api = typeof fullpage_api !== 'undefined' ? fullpage_api : fpInstance;
+      if (!api) return;
+
+      if (e.deltaY > 20 && typeof api.moveSectionDown === 'function') {
+        e.preventDefault();
+        wheelLocked = true;
+        disarmSection6ScrollAssist();
+        api.moveSectionDown();
+        setTimeout(function () { wheelLocked = false; }, 700);
+      } else if (e.deltaY < -20 && typeof api.moveSectionUp === 'function') {
+        e.preventDefault();
+        wheelLocked = true;
+        disarmSection6ScrollAssist();
+        api.moveSectionUp();
+        setTimeout(function () { wheelLocked = false; }, 700);
+      }
+    }, { passive: false });
+  }
+
+  /* ========== 第7屏：公转动画 ========== */
+  const orbitState = { angle: 0, running: false };
+
+  function playEndingAnim() {
+    orbitState.running = true;
+    const avatars = document.querySelectorAll('.orbit-avatar');
+    const container = document.getElementById('orbit-container');
+    const avatarSize = window.innerWidth < 768 ? 50 : 64;
+    const orbitRadius = container.offsetWidth * 0.44;
+
+    function orbit() {
+      if (!orbitState.running) return;
+      orbitState.angle += 0.0035;
+      avatars.forEach((av, i) => {
+        const a = orbitState.angle + (i * Math.PI * 2 / 6);
+        const x = Math.cos(a) * orbitRadius;
+        const y = Math.sin(a) * orbitRadius;
+        const selfRot = (orbitState.angle * 60 + i * 60) % 360;
+        av.style.transform = `translate(${x}px, ${y}px) rotate(${selfRot}deg)`;
+      });
+      orbitRAF = requestAnimationFrame(orbit);
+    }
+    orbit();
+  }
+
+  function resetEndingAnim() {
+    orbitState.running = false;
+    if (orbitRAF) cancelAnimationFrame(orbitRAF);
+  }
+
+  /* ========== fullPage 初始化 ========== */
+  const sectionAnims = [
+    { play: playNameAnim, reset: resetNameAnim },
+    { play: playJobAnim, reset: resetJobAnim },
+    { play: playBirthdayAnim, reset: resetBirthdayAnim },
+    { play: playHometownAnim, reset: resetHometownAnim },
+    { play: playHobbiesAnim, reset: resetHobbiesAnim },
+    { play: playExperienceAnim, reset: resetExperienceAnim },
+    { play: playEndingAnim, reset: resetEndingAnim }
+  ];
+
+  fpInstance = new fullpage('#fullpage', {
+    licenseKey: 'gplv3-license',
+    scrollingSpeed: 700,
+    navigation: false,
+    credits: { enabled: false },
+    autoScrolling: true,
+    fitToSection: true,
+    scrollBar: false,
+    touchSensitivity: 12,
+    bigSectionsDestination: 'top',
+    animateAnchor: false,
+
+    afterLoad: function (origin, destination, direction) {
+      const idx = destination.index;
+      disarmSection6ScrollAssist();
+      sectionAnims[idx].play();
+      updateProgress(idx);
+      applyParallax(idx, direction);
+      enableFullpageScrolling();
+    },
+
+    onLeave: function (origin, destination, direction) {
+      const idx = origin.index;
+      disarmSection6ScrollAssist();
+      sectionAnims[idx].reset();
+    }
+  });
+
+  /* 第6屏初始隐藏（须在 fullPage 初始化之后） */
+  resetExperienceAnim();
+  initSection6ScrollFix();
+
+  /* 首屏初始化 */
+  playNameAnim();
+  updateProgress(0);
+  applyParallax(0, 'down');
+  enableFullpageScrolling();
+
+  window.addEventListener('resize', () => {
+    const canvas = document.getElementById('confetti-canvas');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    rebuildFullpageIfNeeded();
+  });
+
+})();
+</script>
+</body>
+</html>
